@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@theme {
+  --color-primary: #6243dc;
+  --color-primary-foreground: white;
+  --color-background: white;
+  --color-accent: #f0edff;
+}
+body {
+  font:
+    14px/1.55 "Segoe UI",
+    sans-serif;
+  color: #202339;
+  background: #f6f7fb;
+}
+aside {
+  background: #17192f;
+  color: #cbd0e2;
+  padding: 32px 16px;
+  width: 245px;
+  min-height: 100vh;
+}
+aside button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 12px 10px;
+  border-radius: 9px;
+  margin: 4px 0;
+  font-size: 13px;
+}
+button,
+tr {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+aside button:hover {
+  background: #292d49;
+}
+aside .active {
+  background: #6146d7;
+  color: white;
+}
+small {
+  letter-spacing: 2px;
+  font-size: 10px;
+  color: #939ab6;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1550px;
+  margin: auto;
+  margin-top: 0;
+  padding: 0 3%;
+}
+header,
+footer,
+form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid #dde2ef;
+}
+footer {
+  justify-content: end;
+  padding-bottom: 0;
+}
+.avatar {
+  border-radius: 50%;
+  background: #e5e0ff;
+  color: #643dcd;
+  padding: 9px;
+  font-size: 12px;
+}
+section {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e7e9f2;
+  border-radius: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 5px #1b124005;
+}
+h1 {
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+input,
+select {
+  background: white;
+  color: #37374a;
+  border: 1px solid #dce0ed;
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+table {
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+}
+th,
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #eef0f6;
+}
+th {
+  background: #f7f8fc;
+  color: #70798c;
+  font-size: 12px;
+}
+tbody tr:hover {
+  background: #fafaff;
+}
+.badge {
+  background: #fff3df;
+  color: #915616;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+.hero {
+  background: linear-gradient(120deg, #5938cf, #8764f6);
+  color: white;
+}
+.ringchart,
+.ringchart div {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  text-align: center;
+  width: 184px;
+  height: 184px;
+}
+.ringchart div {
+  background: white;
+  width: 136px;
+  height: 136px;
+}
+@media (max-width: 767px) {
+  aside {
+    width: 100%;
+    min-height: 0;
+    padding: 14px;
+  }
+  aside button {
+    display: inline-flex;
+    width: auto;
+    margin: 0;
+    padding: 6px;
+  }
+  aside small,
+  aside div:last-child {
+    display: none;
+  }
+  aside div:first-child {
+    margin-bottom: 8px;
+  }
+  section {
+    padding: 14px;
+  }
+}

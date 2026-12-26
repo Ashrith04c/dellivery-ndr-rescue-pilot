@@ -1,0 +1,36 @@
+name: rescue-pilot-26dec-codex
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-localdesk}
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+  app:
+    build: .
+    ports: ["127.0.0.1:18761:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${DB_PASSWORD:-localdesk}@db/postgres
+      REDIS_URL: redis://redis:6379
+      BRAND_POLICIES: ${BRAND_POLICIES:-}
+      ENABLE_EVAL: ${ENABLE_EVAL:-false}
+      TMS_KEY: ${TMS_KEY:-}
+      DESK_TOKEN: ${DESK_TOKEN:-}
+      OLLAMA_URL: ${OLLAMA_URL:-}
+      MODEL: ${MODEL:-qwen2.5:3b}
+      INR_PER_1K: ${INR_PER_1K:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+volumes:
+  pg: {}
+
